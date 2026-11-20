@@ -22,8 +22,8 @@ export default function CV() {
                     <section className="cv-block">
                         <h3>İletişim</h3>
                         <ul className="tn-list">
-                            <li>📧 toprakyavuz0309@gmail.com</li>
-                            <li>🌍 toprakyavuz.xyz</li>
+                            <li>toprakyavuz0309@gmail.com</li>
+                            <li>toprakyavuz.xyz</li>
                         </ul>
                     </section>
 

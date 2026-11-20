@@ -1,8 +1,12 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Sidebar from './components/Sidebar';
+
+// Self-hosted at build time; latin-ext covers Turkish characters (ş, ğ, ı, İ).
+const sans = Inter({ subsets: ['latin', 'latin-ext'], weight: ['300', '400', '500', '600'], display: 'swap', variable: '--font-sans' });
+const mono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], weight: ['400', '500'], display: 'swap', variable: '--font-mono' });
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://toprakyavuz.xyz'),
@@ -11,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-    return <html lang="tr"><body>
+    return <html lang="tr" className={`${sans.variable} ${mono.variable}`}><body>
         <a className="skip-link" href="#icerik">İçeriğe geç</a>
         <div id="toprak-network"><div className="tn-site">
-            <Header /><div className="tn-layout"><Sidebar /><main id="icerik">{children}</main></div><Footer />
+            <Header /><main id="icerik">{children}</main><Footer />
         </div></div>
     </body></html>;
 }
