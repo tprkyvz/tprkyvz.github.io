@@ -13,7 +13,7 @@ GPT3 yaklaşık 570GB filtrelenmiş textten eğitildi. Bu rakamlara ulaşmak iç
 ***Güven profili aşağıya doğru artar.***
 <h4>Data Provenance</h4>
 
-==Veri biliminde *provenance*, verinin kaynağını geçirdiği tüm işlemlerin adımlarını ve geçmişini adım adım izlenebilmesini ifade eder.==
+<mark>Veri biliminde *provenance*, verinin kaynağını geçirdiği tüm işlemlerin adımlarını ve geçmişini adım adım izlenebilmesini ifade eder.</mark>
 
 Data Provenance herhangi eğitim verisi hakkında 3 soruyu yanıtlayabilme yeteneğidir.
 1. Nereden geldi?

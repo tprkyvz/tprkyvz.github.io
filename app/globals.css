@@ -147,19 +147,36 @@
 #toprak-network .prose hr{border:0;border-top:1px solid var(--tn-line);margin:30px 0}
 #toprak-network .prose table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%;font-size:13px}
 #toprak-network .prose th,#toprak-network .prose td{border-bottom:1px solid var(--tn-line);padding:10px 12px;text-align:left}
+#toprak-network .prose mark{background:var(--tn-accent);color:var(--tn-bg);padding:1px 4px;border-radius:3px}
+#toprak-network .prose del{color:var(--tn-dim)}
 #toprak-network .cv-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:30px}
 #toprak-network .cv-grid .cv-sidebar{padding:0;border:0;display:block}
-#toprak-network .cv-container h2,#toprak-network .contact-container h2{font-size:20px}
-#toprak-network .cv-container h3{font-size:16px;font-weight:500}
-#toprak-network .cv-container p{font-size:14px}
-#toprak-network .cv-container ul{font-size:12px;overflow-wrap:anywhere}
-#toprak-network .cv-container a[download]{color:var(--tn-bg)!important;font-size:12px}
-#toprak-network .contact-container>p{font-size:14px!important}
-#toprak-network .contact-container ul{font-size:13px!important;overflow-wrap:anywhere}
-#toprak-network .contact-container label{font-size:12px;font-weight:400!important}
-#toprak-network .contact-container input,#toprak-network .contact-container textarea{font-size:15px!important}
-#toprak-network .contact-container button[type=submit]{color:var(--tn-bg)!important;font-size:13px!important;font-weight:500!important}
+#toprak-network .cv-container h2,#toprak-network .contact-container h2{font-size:20px;margin:0 0 14px}
+#toprak-network .cv-container h2{border-bottom:1px solid var(--tn-line);padding-bottom:10px}
+#toprak-network .cv-container h3{font-size:16px;font-weight:500;margin:0 0 5px}
+#toprak-network .cv-container p{font-size:14px;margin:0 0 10px}
+#toprak-network .cv-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+#toprak-network .cv-head h1{margin:0}
+#toprak-network .cv-block,#toprak-network .experience-item{margin-bottom:32px}
+#toprak-network .cv-meta{color:var(--tn-muted)}
+#toprak-network .cv-skills{display:flex;flex-wrap:wrap;gap:8px}
+#toprak-network .cv-skill{border:1px solid var(--tn-line);color:var(--tn-ink);padding:4px 8px;border-radius:4px;font:11px/1.6 ui-monospace,monospace}
+#toprak-network .tn-lead{color:var(--tn-muted);max-width:560px;margin:0 0 32px}
+#toprak-network .tn-stack{display:grid;gap:36px}
+#toprak-network .tn-list{list-style:none;padding:0;margin:0;overflow-wrap:anywhere}
+#toprak-network .tn-list li{margin-bottom:12px}
+#toprak-network .tn-list strong{font-weight:500;color:var(--tn-muted)}
+#toprak-network .tn-list a{color:var(--tn-accent)}
+#toprak-network .tn-btn,#toprak-network .tn-form button{display:inline-block;background:var(--tn-accent);color:var(--tn-bg);border:1px solid var(--tn-accent);border-radius:4px;padding:10px 20px;font:500 13px/1.4 ui-monospace,monospace;cursor:pointer;text-decoration:none}
+#toprak-network .tn-btn:hover,#toprak-network .tn-form button:hover{background:transparent;color:var(--tn-accent)}
+#toprak-network .tn-form{display:grid;gap:20px;max-width:500px}
+#toprak-network .tn-form button{justify-self:start}
+#toprak-network .tn-form label{display:block;margin-bottom:8px;font:12px ui-monospace,monospace;color:var(--tn-muted)}
+#toprak-network .tn-form input,#toprak-network .tn-form textarea{width:100%;padding:12px;border:1px solid var(--tn-line);border-radius:4px;background:var(--tn-surface);color:var(--tn-ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+#toprak-network .tn-form textarea{resize:vertical}
+#toprak-network .tn-form input:focus-visible,#toprak-network .tn-form textarea:focus-visible,#toprak-network .tn-form button:focus-visible,#toprak-network .tn-btn:focus-visible{outline:2px solid var(--tn-accent);outline-offset:2px}
 #toprak-network .contact-container section{min-width:0}
+@media(max-width:768px){#toprak-network .cv-grid{grid-template-columns:1fr}}
 /* XOR: the same 2–2–1 network as the original experiment. */
 #toprak-network .xor-pairs{display:flex;gap:9px;border:0;margin:26px 0 15px;padding:0;flex-wrap:wrap}
 #toprak-network .xor-pairs legend{float:left;align-self:center;padding:10px 12px 10px 0;font:11px/1.8 ui-monospace,monospace;color:var(--tn-muted)}

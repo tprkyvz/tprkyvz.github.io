@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
+import remarkGfm from 'remark-gfm';
 import html from 'remark-html';
 import { PostData } from './types';
 
@@ -46,11 +47,7 @@ export function getSortedPostsData(collection: Collection = 'blog'): PostData[] 
     });
 
     return allPostsData.sort((a, b) => {
-        if (a.date < b.date) {
-            return 1;
-        } else {
-            return -1;
-        }
+        return b.date.localeCompare(a.date);
     });
 }
 
@@ -76,7 +73,9 @@ export async function getPostData(id: string, collection: Collection = 'blog'): 
     const matterResult = matter(fileContents);
 
     const processedContent = await remark()
-        .use(html)
+        .use(remarkGfm)
+        // Content is authored only by the site owner, so raw HTML is trusted.
+        .use(html, { sanitize: false })
         .process(matterResult.content);
     const contentHtml = processedContent.toString();
     const readingTime = calculateReadingTime(matterResult.content);

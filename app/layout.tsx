@@ -5,7 +5,7 @@ import Footer from './components/Footer';
 import Sidebar from './components/Sidebar';
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://tprkyvz.github.io'),
+    metadataBase: new URL('https://toprakyavuz.xyz'),
     title: { default: 'Toprak Yavuz', template: '%s · Toprak Yavuz' },
     description: 'Toprak Yavuz — siber güvenlik, ağlar ve Linux üzerine notlar ve etkileşimli deneyler.',
 };

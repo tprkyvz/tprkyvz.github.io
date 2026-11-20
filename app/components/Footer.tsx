@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 export default function Footer() {
     const pathname = usePathname().replace(/\/$/, '') || '/';
-    const location = pathname.startsWith('/blog/') ? 'Yazılar / Makale' : pathname.startsWith('/blog') ? 'Yazılar'
+    const location = pathname.startsWith('/blog/') ? 'TBlogs / Makale' : pathname.startsWith('/blog') ? 'TBlogs'
         : pathname.startsWith('/deneyler/xor') ? 'Deneyler / XOR' : pathname.startsWith('/deneyler') ? 'Deneyler'
         : pathname.startsWith('/hakkimda') ? 'Hakkımda' : pathname.startsWith('/cv') ? 'Özgeçmiş'
-        : pathname.startsWith('/contact') ? 'İletişim' : pathname === '/' ? 'Ana sayfa' : '';
+        : pathname.startsWith('/contact') ? 'İletişim' : pathname.startsWith('/kitaplar/') ? 'Kitaplar / Yazı' : pathname.startsWith('/kitaplar') ? 'Kitaplar'
+        : pathname.startsWith('/muhayyer-yazilar/') ? 'Muhayyer / Yazı' : pathname.startsWith('/muhayyer-yazilar') ? 'Muhayyer Yazılar'
+        : pathname === '/' ? 'Ana sayfa' : '';
     return <footer className="tn-footer"><span>Toprak Yavuz</span><div className="footer-links"><Link href="/contact">İletişim</Link><span>{location}</span></div></footer>;
 }

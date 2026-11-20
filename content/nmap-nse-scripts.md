@@ -23,8 +23,7 @@ NSE scriptleri işlevlerine ve güvenli olup olmadıklarına göre kategorize ed
 1.  **Safe (Güvenli):** Bu scriptler hedef sisteme zarar vermez, yoğun trafik oluşturmaz ve genellikle bilgi toplama amaçlıdır. Gönül rahatlığıyla kullanabilirsiniz.
 2.  **Intrusive (Saldırgan):** Bu kategorideki scriptler hedef servisi çökertebilir, aşırı kaynak tüketebilir veya sistem yöneticileri tarafından saldırı olarak algılanabilir.
 
-> [!WARNING]
-> Hedef sistemi veya ağ üzerindeki etkisini tam olarak anlamadan, özellikle "intrusive" kategorisindeki scriptleri çalıştırmaktan kaçının.
+> **⚠️ Uyarı:** Hedef sistemi veya ağ üzerindeki etkisini tam olarak anlamadan, özellikle "intrusive" kategorisindeki scriptleri çalıştırmaktan kaçının.
 
 ## NSE Scriptleri Nasıl Kullanılır?
 
