@@ -4,14 +4,15 @@ import { useEffect, useRef } from 'react';
 import { galaxyFrame } from '../../lib/galaxy';
 import styles from './AsciiGalaxy.module.css';
 
-const COLS = 66;
+const COLS = 60;
 const CHAR_ASPECT = 0.6; // monospace glyph width / line height
 const ROWS = Math.round(COLS * CHAR_ASPECT); // square overall
 const FRAME_MS = 1000 / 20;
-const BRIGHT = '#F0BA57';
-const DIM = 'rgba(240, 186, 87, 0.42)';
+// Tones: 0 faint outskirts, 1 dim, 2 amber arms, 3 warm-white core highlight.
+const TONES = ['rgba(240, 186, 87, 0.28)', 'rgba(240, 186, 87, 0.58)', '#F0BA57', '#FBE3B5'];
+const CENTER = { x: 0.5, y: 0.5 };
 const STATIC_T = 4;
-const EASE = 0.12;
+const EASE = 0.06;
 
 export default function AsciiGalaxy({ className }: { className?: string }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -32,7 +33,7 @@ export default function AsciiGalaxy({ className }: { className?: string }) {
     let visible = true;
     let disposed = false;
     let pointer: { x: number; y: number } | null = null;
-    let light: { x: number; y: number } | null = null;
+    const view = { ...CENTER };
     let cellW = 0;
     let cellH = 0;
 
@@ -49,15 +50,15 @@ export default function AsciiGalaxy({ className }: { className?: string }) {
 
     const draw = (t: number) => {
       lastT = t;
-      const { lines, bright } = galaxyFrame(COLS, ROWS, t, light);
+      const { lines, tone } = galaxyFrame(COLS, ROWS, t, view);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let y = 0; y < ROWS; y++) {
         const line = lines[y];
-        const row = bright[y];
+        const row = tone[y];
         for (let x = 0; x < COLS; x++) {
           const ch = line[x];
           if (ch === ' ') continue;
-          ctx.fillStyle = row[x] ? BRIGHT : DIM;
+          ctx.fillStyle = TONES[row[x]];
           ctx.fillText(ch, x * cellW, y * cellH);
         }
       }
@@ -69,14 +70,10 @@ export default function AsciiGalaxy({ className }: { className?: string }) {
       raf = requestAnimationFrame(tick);
       if (now - last < FRAME_MS) return;
       last = now;
-      // Light eases toward the pointer and fades out (null) when it leaves.
-      if (pointer) {
-        light = light ?? { ...pointer };
-        light.x += (pointer.x - light.x) * EASE;
-        light.y += (pointer.y - light.y) * EASE;
-      } else {
-        light = null;
-      }
+      // The pointer orbits the camera; it eases back to centre when the pointer leaves.
+      const target = pointer ?? CENTER;
+      view.x += (target.x - view.x) * EASE;
+      view.y += (target.y - view.y) * EASE;
       draw(now / 1000);
     };
 
@@ -89,7 +86,8 @@ export default function AsciiGalaxy({ className }: { className?: string }) {
     const sync = () => {
       stop();
       if (mq.matches) {
-        light = null;
+        view.x = CENTER.x;
+        view.y = CENTER.y;
         draw(STATIC_T);
       } else if (visible && !document.hidden) {
         raf = requestAnimationFrame(tick);
