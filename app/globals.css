@@ -525,6 +525,26 @@ button {
     padding-top: 32px;
 }
 
+/* Epigraph above the hero. */
+#toprak-network .tn-quote {
+    margin: 0 0 40px;
+    padding: 4px 0 4px 18px;
+    border-left: 2px solid var(--tn-accent);
+}
+
+#toprak-network .tn-quote blockquote {
+    margin: 0;
+}
+
+#toprak-network .tn-quote p {
+    max-width: 640px;
+    color: #c8c0b1;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
 #toprak-network .tn-hero {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -1857,6 +1877,14 @@ button {
     }
 
     #toprak-network main > section > h1 + p {
+        font-size: 16px;
+    }
+
+    #toprak-network .tn-quote {
+        margin-bottom: 28px;
+    }
+
+    #toprak-network .tn-quote p {
         font-size: 16px;
     }
 

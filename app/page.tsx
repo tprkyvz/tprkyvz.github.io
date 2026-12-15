@@ -15,6 +15,10 @@ export default function Home() {
         { href: '/kitaplar/', path: '~/kitaplar/', title: 'Kitaplar', subtitle: 'Okuduklarım üzerine', meta: countLabel(books.length, 'kitap yazısı'), area: 'kitaplar' },
     ];
     return <>
+        <figure className="tn-quote">
+            <blockquote><p>Bir yerin cennet olması için önce onu kaybetmen gerekir.</p></blockquote>
+        </figure>
+
         <section className="tn-hero" aria-label="Karşılama">
             <div className="tn-hero-copy">
                 <ShellPrompt command="whoami" session />
